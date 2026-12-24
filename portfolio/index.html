@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Sedinam Amuzu — UI/UX & Frontend</title>
+  <style>
+    :root {
+      --ink: #191919;
+      --paper: #F5F5F0;
+      --bg: #121212;
+      --muted: #B8BCB4;
+      --yellow: #FAC775;
+      --green: #C0DD97;
+      --line: #3A3A3A;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #121212;
+      color: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
+    .skip-link {
+      position: fixed;
+      left: 18px;
+      top: 18px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      transform: translateY(-140%);
+      transition: transform .2s;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .wrapper {
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      margin: 12px auto;
+      padding: 12px;
+      border-radius: 24px;
+      background: #121212;
+      overflow: hidden;
+    }
+    nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+    }
+    .logo { width: 44px; height: 44px; display: block; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 2px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 15px;
+      padding: 9px 10px;
+      border-radius: 999px;
+    }
+    .nav-links a.active { background: var(--yellow); color: var(--ink); }
+    .hero {
+      position: relative;
+      min-height: 430px;
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--yellow);
+      color: #412402;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero h1 {
+      max-width: 760px;
+      margin: 82px 0 20px;
+      font-size: 36px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+    .hero h1 span {
+      display: inline-block;
+      margin-right: .18em;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: word-in .55s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    @keyframes word-in { to { opacity: 1; transform: translateY(0); } }
+    .hero-support {
+      max-width: 430px;
+      margin: 0 0 22px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .hero-button {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .sticker {
+      position: absolute;
+      right: 8px;
+      top: -18px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: #173404;
+      font-size: 13px;
+      font-weight: 700;
+      animation: rotate-sticker 12s linear infinite;
+    }
+    @keyframes rotate-sticker { to { transform: rotate(360deg); } }
+    .skills {
+      width: 100%;
+      margin-top: 12px;
+      border-top: 2px solid var(--paper);
+      border-bottom: 2px solid var(--paper);
+      overflow: hidden;
+    }
+    .skills-track {
+      width: max-content;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 12px 0;
+      font-size: 20px;
+      font-weight: 700;
+      animation: skills-scroll 24s linear infinite;
+    }
+    .skills:hover .skills-track { animation-play-state: paused; }
+    @keyframes skills-scroll { to { transform: translateX(-50%); } }
+    .skills-track span { display: inline-block; }
+    .skills-track b { color: var(--yellow); margin: 0 14px; }
+    section { scroll-margin-top: 20px; }
+    .quiz {
+      margin-top: 48px;
+      padding: 22px;
+      border: 1.5px solid #3A3A3A;
+      border-radius: 24px;
+      background: #1E1E1E;
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font: 12px monospace;
+    }
+    .quiz-label { color: var(--yellow); }
+    .progress {
+      height: 6px;
+      margin: 14px 0 22px;
+      border-radius: 999px;
+      background: #3A3A3A;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--yellow);
+      transform-origin: left;
+    }
+    .question { min-height: 52px; margin: 0 0 18px; font-size: 22px; line-height: 1.15; font-weight: 500; }
+    .answers { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .answer {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px;
+      border: 1.5px solid #4A4A4A;
+      border-radius: 14px;
+      background: #2E2E2E;
+      color: var(--paper);
+      text-align: left;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .answer:hover:not(:disabled) { background: #3A3A3A; }
+    .answer.correct { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+    .answer.wrong { background: #F4C0D1; color: #4B1528; border-color: #F4C0D1; }
+    .answer:disabled { cursor: default; }
+    .quiz-feedback { min-height: 18px; margin: 16px 0 0; color: var(--yellow); font: 12px monospace; }
+    .next-button {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .next-button.show { display: inline-block; }
+    .work-heading {
+      margin: 48px 0 18px;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+    }
+    .filters { display: flex; gap: 8px; margin-bottom: 18px; }
+    .filter {
+      height: 38px;
+      padding: 0 14px;
+      border: 2px solid var(--paper);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--paper);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .filter.active { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .project {
+      position: relative;
+      min-height: 200px;
+      padding: 20px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .project:hover { transform: translateY(-6px) rotate(-.4deg); }
+    .project-tag {
+      align-self: flex-start;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .project-title { margin: 34px 0 8px; font-size: 28px; line-height: 1; font-weight: 500; }
+    .project-desc { margin: 0; max-width: 520px; font-size: 14px; line-height: 1.35; }
+    .project-arrow {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      opacity: 0;
+      font-size: 22px;
+      transition: opacity .2s;
+    }
+    .project:hover .project-arrow { opacity: 1; }
+    .project.filter-out { opacity: 0; transform: scale(.96); pointer-events: none; }
+    .dzadze { background: #5DCAA5; color: #04342C; }
+    .dzadze .project-tag { background: #9FE1CB; color: #04342C; }
+    .dzadze .project-title { font-size: 44px; }
+    .dzadze .project-desc { font-size: 15px; }
+    .farmnest { background: #F0997B; color: #4A1B0C; }
+    .farmnest .project-tag { background: #F5C4B3; color: #4A1B0C; }
+    .fieldwork { background: #85B7EB; color: #042C53; }
+    .fieldwork .project-tag { background: #B5D4F4; color: #042C53; }
+    .quiz-project { background: #ED93B1; color: #4B1528; }
+    .quiz-project .project-tag { background: #F4C0D1; color: #4B1528; }
+    .quiz-project .project-title { font-size: 44px; }
+    .quiz-project .project-desc { font-size: 15px; }
+    .about { padding-top: 48px; }
+    .about h2 { margin: 0 0 22px; font-size: 40px; line-height: 1; letter-spacing: -0.03em; font-weight: 500; }
+    .about-copy { max-width: 44ch; margin: 0 0 14px; font-size: 17px; line-height: 1.6; }
+    .details { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 28px; }
+    .detail h3 { margin: 0 0 12px; color: var(--yellow); font-size: 15px; font-weight: 700; }
+    .entry { padding: 10px 0 12px; border-bottom: 1px solid #3A3A3A; }
+    .entry strong { display: block; font-size: 16px; line-height: 1.35; font-weight: 500; }
+    .entry span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    .contact {
+      position: relative;
+      margin-top: 48px;
+      padding: 28px;
+      border-radius: 28px;
+      background: #85B7EB;
+      color: #042C53;
+    }
+    .contact h2 { max-width: 620px; margin: 0 0 12px; font-size: 40px; line-height: 1.05; font-weight: 500; color: #042C53; }
+    .contact-copy { margin: 0 0 28px; max-width: 480px; font-size: 16px; line-height: 1.5; }
+    .email-link {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 2px 6px 4px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 500;
+    }
+    .email-link::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: var(--yellow);
+      transform: translateX(-101%);
+      transition: transform .35s ease;
+    }
+    .email-link:hover::before, .email-link:focus-visible::before { transform: translateX(0); }
+    .email-link:hover, .email-link:focus-visible { color: var(--ink); }
+    .email-letters { display: inline-flex; overflow: hidden; height: 1.15em; }
+    .email-letter { position: relative; display: inline-block; transition: transform .28s ease; }
+    .email-letter::after { content: attr(data-letter); position: absolute; left: 0; top: 100%; }
+    .email-link:hover .email-letter, .email-link:focus-visible .email-letter { transform: translateY(-100%); }
+    .email-link:hover .email-letter:nth-child(2n), .email-link:focus-visible .email-letter:nth-child(2n) { transition-delay: 20ms; }
+    .social-links { display: flex; gap: 18px; margin-top: 24px; }
+    .social-links a { color: #042C53; font-size: 15px; text-underline-offset: 3px; }
+    footer {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 18px 4px 6px;
+      border-top: 2px solid var(--paper);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (min-width: 640px) {
+      .wrapper { padding: 12px; }
+      nav { height: 76px; }
+      .logo { width: 48px; height: 48px; }
+      .nav-links { gap: 8px; }
+      .hero { min-height: 500px; padding: 40px 28px; }
+      .hero h1 { max-width: 700px; margin: 70px 0 20px; font-size: 56px; }
+      .sticker { right: 22px; top: 20px; }
+      .skills-track { font-size: 22px; }
+      .quiz { padding: 28px; }
+      .question { font-size: 28px; }
+      .answers { grid-template-columns: repeat(2, 1fr); }
+      .work-heading { font-size: 40px; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project { min-height: 250px; }
+      .dzadze, .quiz-project { grid-column: 1 / -1; }
+      .details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+      .contact h2 { font-size: 48px; }
+      .email-link { font-size: 52px; }
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .hero h1 span { opacity: 1; transform: none; }
+      .project { transform: none !important; }
+      .email-letter { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to work</a>
+  <div class="wrapper">
+    <nav aria-label="Primary navigation">
+      <a href="#" aria-label="Sedinam Amuzu home"><img class="logo" src="sa-logo.png" alt="Sedinam Amuzu logo"></a>
+      <div class="nav-links">
+        <a class="active" href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div class="sticker" aria-label="Open to work">Open to work</div>
+        <h1 id="hero-title">I design brands and interfaces, then build them myself.</h1>
+        <div>
+          <p class="hero-support">UI/UX and frontend, from Accra. Open to work in UI/UX and frontend.</p>
+          <a class="hero-button" href="#work">See the work →</a>
+        </div>
+      </header>
+
+      <div class="skills" aria-label="Skills">
+        <div class="skills-track">
+          <span>Brand identity <b>✦</b> Interface design <b>✦</b> HTML, CSS, JS <b>✦</b> Figma (learning) <b>✦</b> Canva <b>✦</b> Python <b>✦</b> MySQL <b>✦</b></span>
+          <span aria-hidden="true">Brand identity <b>✦</b> Interface design <b>✦</b> HTML, CSS, JS <b>✦</b> Figma (learning) <b>✦</b> Canva <b>✦</b> Python <b>✦</b> MySQL <b>✦</b></span>
+        </div>
+      </div>
+
+      <section class="quiz" aria-labelledby="quiz-question">
+        <div class="quiz-header">
+          <span class="quiz-label" id="quiz-label">Quiz Club · sample round</span>
+          <span id="score">Score 0 / 3</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <h2 class="question" id="quiz-question" aria-live="polite"></h2>
+        <div class="answers" id="answers"></div>
+        <p class="quiz-feedback" id="quiz-feedback"></p>
+        <button class="next-button" id="next-button" type="button">Next question</button>
+      </section>
+
+      <section id="work" aria-labelledby="work-heading">
+        <h2 class="work-heading" id="work-heading">Selected work</h2>
+        <div class="filters" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all">All 4</button>
+          <button class="filter" type="button" data-filter="design">Design 2</button>
+          <button class="filter" type="button" data-filter="frontend">Frontend 2</button>
+        </div>
+        <div class="project-grid" id="project-grid">
+          <a class="project dzadze" id="dzadze" data-category="design" href="#dzadze">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-tag">Brand · Design system</span>
+            <div><h3 class="project-title">dzadzɛ</h3><p class="project-desc">Logo direction and brand tokens for a cosmetics app, down to the colour names.</p></div>
+          </a>
+          <a class="project farmnest" id="farmnest" data-category="design" href="#farmnest">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-tag">Identity</span>
+            <div><h3 class="project-title">Farmnest</h3><p class="project-desc">Logo, palette, type and a voice you can hear.</p></div>
+          </a>
+          <a class="project fieldwork" data-category="frontend" href="https://collaborative-kanban-vgza.onrender.com" target="_blank" rel="noopener noreferrer">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-tag">Real-time</span>
+            <div><h3 class="project-title">Fieldwork</h3><p class="project-desc">A live task board with drag-and-drop.</p></div>
+          </a>
+          <a class="project quiz-project" data-category="frontend" href="https://quiz-arena-lx99.onrender.com" target="_blank" rel="noopener noreferrer">
+            <span class="project-arrow" aria-hidden="true">↗</span>
+            <span class="project-tag">Real-time · Frontend</span>
+            <div><h3 class="project-title">Quiz Club</h3><p class="project-desc">Multiplayer trivia rooms with timed rounds. The round above is a small taste of it.</p></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p class="about-copy">I studied Computer Science at Lancaster University Ghana, where I learned how software is built and how people use it. I'm now doing an MBA in Strategic Management at Kings University College.</p>
+        <p class="about-copy">I like work that is clear to use: a logo that holds up at small sizes, an app screen that explains itself, a flyer someone reads to the end.</p>
+        <div class="details">
+          <div class="detail">
+            <h3>Experience</h3>
+            <div class="entry"><strong>IT support (National Service), AfCFTA Secretariat.</strong><span>Nov 2025 to Sep 2026.</span></div>
+            <div class="entry"><strong>IT assistant intern, Coca-Cola Bottling Company of Ghana.</strong><span>Jul to Aug 2024.</span></div>
+            <div class="entry"><strong>Marketing officer, then vice-president, Computer Science Society.</strong><span>2023 to 2025.</span></div>
+          </div>
+          <div class="detail">
+            <h3>Skills and education</h3>
+            <div class="entry"><strong>Design: UI/UX basics, brand identity, Canva, Figma (learning)</strong></div>
+            <div class="entry"><strong>Frontend: HTML, CSS, JavaScript, SCSS</strong></div>
+            <div class="entry"><strong>Languages and data: Python, Java, C, MySQL</strong></div>
+            <div class="entry"><strong>B.Sc. Computer Science, Lancaster University Ghana.</strong><span>2022 to 2025.</span></div>
+            <div class="entry"><strong>MBA in Strategic Management, Kings University College.</strong><span>2025 to present.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Let's make something together.</h2>
+        <p class="contact-copy">I'm open to work in UI/UX and frontend. Tell me about the role and the team.</p>
+        <a class="email-link" id="email-link" href="mailto:amuzutracy56@gmail.com" aria-label="Email Sedinam">
+          <span class="email-letters">Email Sedinam →</span>
+        </a>
+        <div class="social-links">
+          <a href="#" aria-label="Sedinam on LinkedIn">LinkedIn</a>
+          <a href="https://github.com/sehdie" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Sedinam Amuzu</span>
+      <span>Accra, Ghana</span>
+    </footer>
+  </div>
+
+  <script>
+    const heroTitle = document.getElementById('hero-title');
+    const heroWords = heroTitle.textContent.trim().split(/\s+/);
+    heroTitle.textContent = '';
+    heroWords.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.style.animationDelay = `${index * 80}ms`;
+      heroTitle.appendChild(span);
+      heroTitle.appendChild(document.createTextNode(' '));
+    });
+
+    const emailLink = document.querySelector('.email-letters');
+    const emailText = emailLink.textContent;
+    emailLink.textContent = '';
+    [...emailText].forEach((letter, index) => {
+      const span = document.createElement('span');
+      span.className = 'email-letter';
+      span.dataset.letter = letter === ' ' ? '\u00A0' : letter;
+      span.textContent = letter === ' ' ? '\u00A0' : letter;
+      span.style.transitionDelay = `${index * 12}ms`;
+      emailLink.appendChild(span);
+    });
+
+    const questions = [
+      { text: 'Which colour model do screens use to mix light?', answers: ['CMYK', 'RGB', 'Pantone', 'HSV'], correct: 1 },
+      { text: 'What does CSS stand for?', answers: ['Computer Style Sheets', 'Cascading Style Sheets', 'Colourful Site Styles', 'Creative Stack System'], correct: 1 },
+      { text: 'Which file format keeps a logo sharp at any size?', answers: ['JPEG', 'GIF', 'SVG', 'BMP'], correct: 2 }
+    ];
+    let questionIndex = 0;
+    let score = 0;
+    let timerId;
+    let locked = false;
+    let resultMode = false;
+    const questionEl = document.getElementById('quiz-question');
+    const answersEl = document.getElementById('answers');
+    const scoreEl = document.getElementById('score');
+    const feedbackEl = document.getElementById('quiz-feedback');
+    const nextButton = document.getElementById('next-button');
+    const progressFill = document.getElementById('progress-fill');
+    const quizLabel = document.getElementById('quiz-label');
+
+    function startTimer() {
+      clearInterval(timerId);
+      progressFill.style.transition = 'none';
+      progressFill.style.transform = 'scaleX(1)';
+      void progressFill.offsetWidth;
+      progressFill.style.transition = 'transform 12s linear';
+      progressFill.style.transform = 'scaleX(0)';
+      timerId = setTimeout(() => finishQuestion(-1), 12000);
+    }
+
+    function renderQuestion() {
+      resultMode = false;
+      locked = false;
+      feedbackEl.textContent = '';
+      nextButton.classList.remove('show');
+      quizLabel.textContent = 'Quiz Club · sample round';
+      scoreEl.textContent = `Score ${score} / 3`;
+      const question = questions[questionIndex];
+      questionEl.textContent = question.text;
+      answersEl.innerHTML = '';
+      question.answers.forEach((answer, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'answer';
+        button.textContent = answer;
+        button.addEventListener('click', () => finishQuestion(index));
+        answersEl.appendChild(button);
+      });
+      startTimer();
+    }
+
+    function finishQuestion(pickedIndex) {
+      if (locked) return;
+      locked = true;
+      clearTimeout(timerId);
+      progressFill.style.transition = 'none';
+      progressFill.style.transform = 'scaleX(0)';
+      const question = questions[questionIndex];
+      const buttons = [...answersEl.querySelectorAll('.answer')];
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.correct) button.classList.add('correct');
+        if (index === pickedIndex && pickedIndex !== question.correct) button.classList.add('wrong');
+      });
+      if (pickedIndex === question.correct) score++;
+      scoreEl.textContent = `Score ${score} / 3`;
+      feedbackEl.textContent = 'The right answer is highlighted';
+      nextButton.textContent = questionIndex === questions.length - 1 ? 'See result' : 'Next question';
+      nextButton.classList.add('show');
+    }
+
+    nextButton.addEventListener('click', () => {
+      if (resultMode) {
+        resetQuiz();
+      } else if (questionIndex < questions.length - 1) {
+        questionIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      resultMode = true;
+      clearTimeout(timerId);
+      quizLabel.textContent = 'Quiz Club · round complete';
+      answersEl.innerHTML = '';
+      progressFill.style.transform = 'scaleX(0)';
+      if (score === 3) {
+        questionEl.textContent = 'Clean round. 3 out of 3.';
+      } else {
+        questionEl.textContent = `Round over. ${score} out of 3.`;
+      }
+      feedbackEl.textContent = '';
+      scoreEl.textContent = `Score ${score} / 3`;
+      nextButton.textContent = 'Play again';
+      nextButton.classList.add('show');
+    }
+
+    function resetQuiz() {
+      resultMode = false;
+      questionIndex = 0;
+      score = 0;
+      renderQuestion();
+    }
+    renderQuestion();
+
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('.project');
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        filters.forEach(filter => filter.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        projects.forEach(project => {
+          const matches = filter === 'all' || project.dataset.category === filter;
+          if (matches) {
+            project.hidden = false;
+            requestAnimationFrame(() => project.classList.remove('filter-out'));
+          } else {
+            project.classList.add('filter-out');
+            setTimeout(() => {
+              if (project.classList.contains('filter-out')) project.hidden = true;
+            }, 300);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

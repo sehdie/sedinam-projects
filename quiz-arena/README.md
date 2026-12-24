@@ -1,4 +1,6 @@
-# Quiz Arena
+# Quiz Club
+
+The repository folder is still named `quiz-arena`.
 
 A live trivia room for friends: create a room, share its four-character code, and play timed rounds together. A solo player can compete against QuizBot.
 
@@ -34,4 +36,4 @@ Rooms and scores are in memory and reset when the room empties or the server res
 
 ## Deploy
 
-Quiz Arena is included in the repository's Render Blueprint. Deploy from the repository root to create its Node web service; the service builds the Vite app and serves it alongside Socket.IO.
+Quiz Club is included in the repository's Render Blueprint. Deploy from the repository root to create its Node web service; the service builds the Vite app and serves it alongside Socket.IO.
